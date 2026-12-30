@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="icon" href="assets/logo.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/logo.webp" type="image/webp" />
   <title>CHAKRAVYUHA ’27 — National-Level Technical Symposium | KPRIET</title>
 
   <!-- Tailwind CSS -->
@@ -112,7 +113,7 @@
       z-index: 4;
     }
 
-    /* ---------- Fixed Full-Page Background Video (assets/bg.jpeg is fail-safe only) ---------- */
+    /* ---------- Fixed Full-Page Background Video (assets/bg.webp is fail-safe only) ---------- */
     #bgFallbackImg {
       position: fixed;
       inset: 0;
@@ -342,6 +343,14 @@
     }
 
     @media (max-width: 639px) {
+      /* Lightweight translucent surface on phones (avoids heavy stacked backdrop blur lag) */
+      .glass-basalt,
+      .torch-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(14, 10, 8, 0.88);
+      }
+
       .chronicle-card {
         transform: none !important;
       }
@@ -407,7 +416,7 @@
   <!-- Top Scroll Progress Indicator -->
   <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Fixed Full-Page Background Video (assets/bg.jpeg is fail-safe only if video fails) -->
+  <!-- Fixed Full-Page Background Video (assets/bg.webp is fail-safe only if video fails) -->
   <img id="bgFallbackImg" alt="" aria-hidden="true" class="hidden" />
   <video id="bgVideo" src="assets/transition.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
   <div id="bgVignette" aria-hidden="true"></div>
@@ -420,7 +429,8 @@
     <nav class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-3"
       aria-label="Main Navigation">
       <a href="#home" class="flex items-center min-w-0 shrink focus:outline-none">
-        <img src="assets/logo.png" data-auto-img="assets/logo" data-pref-ext="png" alt="CHAKRAVYUHA ’27"
+        <img src="assets/logo.webp" data-auto-img="assets/logo" data-pref-ext="webp" alt="CHAKRAVYUHA ’27"
+          fetchpriority="high" decoding="async"
           class="h-7 sm:h-11 w-auto max-w-[140px] sm:max-w-none object-contain" />
       </a>
 
@@ -485,7 +495,7 @@
             </div>
 
             <div class="flex justify-center mb-2.5 sm:mb-3">
-              <img src="assets/logo.png" alt="Chakravyuha Logo"
+              <img src="assets/logo.webp" alt="Chakravyuha Logo" fetchpriority="high" decoding="async"
                 class="w-28 sm:w-48 md:w-60 h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.7)]" />
             </div>
 
@@ -630,8 +640,8 @@
         <div class="space-y-6 sm:space-y-8">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
             <div class="md:col-span-5 torch-card tilt-card rounded-2xl p-2 border-gold/30">
-              <img src="assets/kpriet-campus.jpg" data-auto-img="assets/kpriet-campus" data-pref-ext="jpg"
-                data-fallback="assets/kpriet.png" alt="KPR Institute of Engineering and Technology" loading="lazy"
+              <img src="assets/kpriet-campus.webp" data-auto-img="assets/kpriet-campus" data-pref-ext="webp"
+                data-fallback="assets/kpriet.webp" alt="KPR Institute of Engineering and Technology" loading="lazy"
                 decoding="async" class="w-full h-48 sm:h-64 object-cover rounded-xl bg-ivory/95" />
             </div>
             <article class="md:col-span-7 torch-card rounded-2xl p-5 sm:p-8 border-gold/30 min-w-0">
@@ -663,7 +673,7 @@
               </p>
             </article>
             <div class="md:col-span-5 order-1 md:order-2 torch-card tilt-card rounded-2xl p-2 border-gold/30">
-              <img src="assets/mechatronics.jpeg" data-auto-img="assets/mechatronics" data-pref-ext="jpeg"
+              <img src="assets/mechatronics.webp" data-auto-img="assets/mechatronics" data-pref-ext="webp"
                 alt="Department of Mechatronics Engineering" loading="lazy" decoding="async"
                 class="w-full h-48 sm:h-64 object-cover rounded-xl" />
             </div>
@@ -924,7 +934,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
             <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
-              <img src="assets/kpriet.png" data-auto-img="assets/kpriet" data-pref-ext="png" alt="KPRIET Logo"
+              <img src="assets/kpriet.webp" data-auto-img="assets/kpriet" data-pref-ext="webp" alt="KPRIET Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
             <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">KPRIET</h3>
@@ -932,7 +942,7 @@
           </div>
           <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
             <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
-              <img src="assets/mi-quinix.png" data-auto-img="assets/mi-quinix" data-pref-ext="png" alt="MI-QUINIX Logo"
+              <img src="assets/mi-quinix.webp" data-auto-img="assets/mi-quinix" data-pref-ext="webp" alt="MI-QUINIX Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
             <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">MI-QUINIX</h3>
@@ -940,7 +950,7 @@
           </div>
           <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
             <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
-              <img src="assets/ieee-ras.png" data-auto-img="assets/ieee-ras" data-pref-ext="png" alt="IEEE RAS Logo"
+              <img src="assets/ieee-ras.webp" data-auto-img="assets/ieee-ras" data-pref-ext="webp" alt="IEEE RAS Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
             <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">IEEE RAS</h3>
@@ -948,7 +958,7 @@
           </div>
           <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
             <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
-              <img src="assets/ieee-vts.png" data-auto-img="assets/ieee-vts" data-pref-ext="png" alt="IEEE VTS Logo"
+              <img src="assets/ieee-vts.webp" data-auto-img="assets/ieee-vts" data-pref-ext="webp" alt="IEEE VTS Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
             <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">IEEE VTS</h3>
@@ -1030,7 +1040,7 @@
     (() => {
       'use strict';
 
-      const BG_FALLBACK_PATH = 'assets/bg.jpeg';
+      const BG_FALLBACK_PATH = 'assets/bg.webp';
       let scrollRatio = 0;
 
       const EVENTS = window.CHAKRA_EVENTS || [];
@@ -1076,7 +1086,7 @@
         if (typeof window.autoDetectBackground === 'function') {
           window.autoDetectBackground(
             'assets/bg',
-            'jpeg',
+            'webp',
             (_, detectedPath) => showImg(detectedPath),
             () => showImg(BG_FALLBACK_PATH)
           );
@@ -1085,7 +1095,7 @@
         }
       }
 
-      /* ---------- Floating Ember Particles (60 swaying sparks) ---------- */
+      /* ---------- Floating Ember Particles (adaptive count for low-end phones) ---------- */
       function initEmberCanvas() {
         const canvas = document.getElementById('emberCanvas');
         if (!canvas) return;
@@ -1094,42 +1104,51 @@
         let w = 0, h = 0;
         let sparks = [];
 
+        const isLowEnd = () =>
+          window.innerWidth < 640 ||
+          (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+          (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
         const resize = () => {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const lowEnd = isLowEnd();
+          const dpr = lowEnd ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
           w = window.innerWidth;
           h = window.innerHeight;
           canvas.width = w * dpr;
           canvas.height = h * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          sparks = Array.from({ length: 60 }, () => ({
+          const count = lowEnd ? 20 : 60;
+          sparks = Array.from({ length: count }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
             r: Math.random() * 2 + 0.5,
             vy: Math.random() + 0.3
           }));
         };
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', resize, { passive: true });
         resize();
 
         const loop = () => {
-          ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = '#ff9a3c';
-          ctx.globalAlpha = 0.6;
-          for (const p of sparks) {
-            p.y -= p.vy;
-            p.x += Math.sin(p.y / 40) * 0.4;
-            if (p.y < 0) p.y = h;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#ff9a3c';
+            ctx.globalAlpha = 0.6;
+            for (const p of sparks) {
+              p.y -= p.vy;
+              p.x += Math.sin(p.y / 40) * 0.4;
+              if (p.y < 0) p.y = h;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
           }
-          ctx.globalAlpha = 1;
           requestAnimationFrame(loop);
         };
         requestAnimationFrame(loop);
       }
 
-      /* ---------- Fixed Full-Page Background Video (bg.jpeg fail-safe on error only) ---------- */
+      /* ---------- Fixed Full-Page Background Video (bg.webp fail-safe on error only) ---------- */
       function initBgVideo() {
         const v = document.getElementById('bgVideo');
         if (!v) {
@@ -1155,11 +1174,15 @@
 
         startPlayback(true);
         v.addEventListener('loadeddata', () => {
-          if (v.paused) startPlayback(false);
+          if (v.paused && !document.hidden) startPlayback(false);
         }, { once: true });
         v.addEventListener('canplay', () => {
-          if (v.paused) startPlayback(false);
+          if (v.paused && !document.hidden) startPlayback(false);
         }, { once: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) v.pause();
+          else startPlayback(false);
+        });
         window.addEventListener('pageshow', () => startPlayback(true));
         window.addEventListener('pointerdown', () => {
           if (v.paused) startPlayback(false);

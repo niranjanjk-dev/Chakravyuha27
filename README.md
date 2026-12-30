@@ -17,15 +17,15 @@ Chakravyuha-main/
 ├── event.html           # Single unified events directory & detail page
 ├── events-data.js       # 15 locked events, pricing, coordinators & Google Forms
 └── assets/
-    ├── transition.mp4   # Fixed full-page looping background video
-    ├── bg.jpeg          # Fail-safe fallback background (if video fails)
-    ├── logo.png         # Main logo (navbar, hero, favicon)
-    ├── kpriet.png       # KPRIET logo (Battle Allies card)
+    ├── transition.mp4   # Fixed full-page looping background video (1.83 MB)
+    ├── bg.webp          # Fail-safe fallback background (if video fails)
+    ├── logo.webp        # Main logo (navbar, hero, favicon)
+    ├── kpriet.webp      # KPRIET logo (Battle Allies card)
     ├── kpriet-campus.*  # KPRIET campus photo (About → Host Institution card)
-    ├── mechatronics.jpeg # Dept. of Mechatronics image
-    ├── mi-quinix.png    # MI-QUINIX logo
-    ├── ieee-ras.png     # IEEE RAS logo
-    ├── ieee-vts.png     # IEEE VTS logo
+    ├── mechatronics.*   # Dept. of Mechatronics image
+    ├── mi-quinix.webp   # MI-QUINIX logo
+    ├── ieee-ras.webp    # IEEE RAS logo
+    ├── ieee-vts.webp    # IEEE VTS logo
     └── events/          # Drop event banner images here (optional)
 ```
 

@@ -621,9 +621,9 @@ window.getChakraFormForEvent = function (ev) {
 };
 
 /* =====================================================================
- * Unified Auto-Detecting Image Loader (.jpg, .jpeg, .png, .webp)
+ * Unified Auto-Detecting Image Loader (.webp, .jpg, .jpeg, .png)
  * ===================================================================== */
-window.CHAKRA_IMG_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+window.CHAKRA_IMG_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
 
 window.loadAutoImage = function (imgEl, basePath, preferredExt, onSuccess, onFail) {
   if (!imgEl || !basePath) return;
