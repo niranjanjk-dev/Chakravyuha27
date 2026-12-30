@@ -59,6 +59,7 @@
       color: var(--ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
+      overflow-x: clip;
       transition: opacity 0.35s ease;
     }
     body.out { opacity: 0; }
@@ -154,6 +155,18 @@
       display: none !important;
     }
 
+    @media (max-width: 639px) {
+      .qr-box {
+        width: 144px;
+        height: 144px;
+        padding: 9px;
+      }
+      .qr-box img, .qr-box canvas {
+        width: 126px;
+        height: 126px;
+      }
+    }
+
     /* Subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0C0806; }
@@ -168,37 +181,37 @@
 
   <!-- Minimal Sticky Top Bar -->
   <header class="sticky top-0 z-40 border-b border-borderGold bg-obsidian/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 min-w-0">
         <a
           id="backLink"
           href="index.html#arenas"
-          class="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-ash hover:text-gold transition-colors whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-mono text-ash hover:text-gold transition-colors whitespace-nowrap"
         >
           <i class="fa-solid fa-arrow-left text-xs"></i>
-          <span id="backLabel">All Events</span>
+          <span id="backLabel" class="hidden sm:inline">All Events</span>
         </a>
       </div>
 
       <a href="index.html" class="flex items-center shrink-0">
-        <img src="assets/logo.png" alt="CHAKRAVYUHA ’27" class="h-7 sm:h-8 w-auto object-contain" />
+        <img src="assets/logo.png" alt="CHAKRAVYUHA ’27" class="h-6 sm:h-8 w-auto object-contain" />
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
         <select
           id="eventSwitcher"
           aria-label="Switch event"
-          class="max-w-[155px] sm:max-w-[200px] rounded-lg bg-surface border border-borderGold px-2.5 py-1.5 text-xs font-mono text-ivory focus:outline-none focus:border-gold cursor-pointer"
+          class="max-w-[125px] sm:max-w-[200px] rounded-lg bg-surface border border-borderGold px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-mono text-ivory focus:outline-none focus:border-gold cursor-pointer"
         ></select>
       </div>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-6 py-7 sm:py-14">
 
     <!-- ======== VIEW A: SINGLE CLEAN EVENT DETAIL PAGE (when ?id=... is present) ======== -->
-    <article id="detailView" class="hidden space-y-10">
+    <article id="detailView" class="hidden space-y-7 sm:space-y-10">
 
       <!-- 1. Event Image -->
       <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-borderGold poster-fallback">
@@ -227,24 +240,24 @@
       </div>
 
       <!-- 2. Title & Intro -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-borderGold">
-        <div class="space-y-2.5 max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-borderGold">
+        <div class="space-y-2.5 max-w-2xl min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
             <span id="evDayBadge" class="px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 text-gold font-semibold"></span>
             <span id="evCatBadge" class="px-2.5 py-1 rounded-md bg-surface border border-borderGold text-ash"></span>
             <span id="evCapBadge" class="hidden px-2.5 py-1 rounded-md bg-surface border border-amber/40 text-amber font-semibold"></span>
           </div>
-          <h1 id="evTitle" class="font-royal font-extrabold text-3xl sm:text-5xl tracking-wide text-ivory leading-tight"></h1>
-          <p id="evTagline" class="text-ash text-base sm:text-lg leading-relaxed"></p>
+          <h1 id="evTitle" class="font-royal font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-wide text-ivory leading-tight break-words"></h1>
+          <p id="evTagline" class="text-ash text-sm sm:text-lg leading-relaxed"></p>
         </div>
 
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
           <a
             id="evRegisterBtn"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 whitespace-nowrap"
+            class="btn-primary flex-1 sm:flex-initial justify-center px-5 sm:px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2"
           >
             Register <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
@@ -253,7 +266,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden btn-outline px-4 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 whitespace-nowrap"
+            class="hidden btn-outline flex-1 sm:flex-initial justify-center px-4 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2"
           >
             <i class="fa-regular fa-file-pdf"></i> Rulebook
           </a>
@@ -262,83 +275,83 @@
 
       <!-- 3. Key Details Strip (Participants, Date, Time, Venue, Fee, Prize) -->
       <section aria-label="Event Details">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-          <div class="clean-card rounded-xl p-4 sm:p-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="clean-card rounded-xl p-3 sm:p-5 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
               <i class="fa-solid fa-users text-gold mr-1.5"></i>Participants
             </p>
-            <p id="evTeam" class="font-semibold text-ivory text-sm sm:text-base"></p>
+            <p id="evTeam" class="font-semibold text-ivory text-xs sm:text-base break-words"></p>
           </div>
 
-          <div class="clean-card rounded-xl p-4 sm:p-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+          <div class="clean-card rounded-xl p-3 sm:p-5 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
               <i class="fa-regular fa-calendar text-gold mr-1.5"></i>Date
             </p>
-            <p id="evDate" class="font-semibold text-ivory text-sm sm:text-base"></p>
+            <p id="evDate" class="font-semibold text-ivory text-xs sm:text-base break-words"></p>
           </div>
 
-          <div class="clean-card rounded-xl p-4 sm:p-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+          <div class="clean-card rounded-xl p-3 sm:p-5 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
               <i class="fa-regular fa-clock text-gold mr-1.5"></i>Timing
             </p>
-            <p id="evTime" class="font-semibold text-ivory text-sm sm:text-base"></p>
+            <p id="evTime" class="font-semibold text-ivory text-xs sm:text-base break-words"></p>
           </div>
 
-          <div class="clean-card rounded-xl p-4 sm:p-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+          <div class="clean-card rounded-xl p-3 sm:p-5 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
               <i class="fa-solid fa-location-dot text-gold mr-1.5"></i>Venue
             </p>
-            <p id="evVenue" class="font-semibold text-ivory text-sm sm:text-base"></p>
+            <p id="evVenue" class="font-semibold text-ivory text-xs sm:text-base break-words"></p>
           </div>
 
-          <div class="clean-card rounded-xl p-4 sm:p-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
-              <i class="fa-solid fa-ticket text-gold mr-1.5"></i>Registration Fee
+          <div class="clean-card rounded-xl p-3 sm:p-5 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
+              <i class="fa-solid fa-ticket text-gold mr-1.5"></i>Fee
             </p>
-            <p id="evFee" class="font-semibold text-gold text-sm sm:text-base"></p>
+            <p id="evFee" class="font-semibold text-gold text-xs sm:text-base break-words"></p>
           </div>
 
-          <div class="clean-card rounded-xl p-4 sm:p-5 border-gold/30">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
-              <i class="fa-solid fa-trophy text-amber mr-1.5"></i>Prize / Certificate
+          <div class="clean-card rounded-xl p-3 sm:p-5 border-gold/30 min-w-0">
+            <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ash mb-1 sm:mb-1.5">
+              <i class="fa-solid fa-trophy text-amber mr-1.5"></i>Prize / Cert
             </p>
-            <p id="evPrize" class="font-semibold text-gold text-sm sm:text-base"></p>
+            <p id="evPrize" class="font-semibold text-gold text-xs sm:text-base break-words"></p>
           </div>
         </div>
       </section>
 
       <!-- 4. About -->
-      <section class="space-y-3">
-        <h2 class="font-royal font-bold text-xl sm:text-2xl text-gold">About</h2>
-        <p id="evAbout" class="text-ivory/90 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+      <section class="space-y-2.5 sm:space-y-3">
+        <h2 class="font-royal font-bold text-lg sm:text-2xl text-gold">About</h2>
+        <p id="evAbout" class="text-ivory/90 text-xs sm:text-base leading-relaxed max-w-3xl"></p>
       </section>
 
       <!-- 5. Key Rules, Format & Specs -->
-      <section class="space-y-4">
-        <h2 class="font-royal font-bold text-xl sm:text-2xl text-gold">Format, Specs &amp; Rules</h2>
-        <div class="clean-card rounded-2xl p-6 sm:p-7 space-y-5">
-          <ul id="evHighlights" class="space-y-3.5 text-sm sm:text-base text-ivory/90 leading-relaxed"></ul>
-          <div id="evComboBanner" class="hidden rounded-xl bg-crimson/25 border border-amber/40 px-4 py-3 text-xs sm:text-sm text-ivory/95">
-            <i class="fa-solid fa-tag text-amber mr-2"></i>
+      <section class="space-y-3 sm:space-y-4">
+        <h2 class="font-royal font-bold text-lg sm:text-2xl text-gold">Format, Specs &amp; Rules</h2>
+        <div class="clean-card rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-5">
+          <ul id="evHighlights" class="space-y-3 sm:space-y-3.5 text-xs sm:text-base text-ivory/90 leading-relaxed break-words"></ul>
+          <div id="evComboBanner" class="hidden rounded-xl bg-crimson/25 border border-amber/40 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-ivory/95 leading-relaxed">
+            <i class="fa-solid fa-tag text-amber mr-1.5 sm:mr-2"></i>
             <strong>Day 2 FN + AN Combos (₹50 off, Incl. GST):</strong>
             <strong>2NT:</strong> ₹450 &middot; <strong>1T+1NT:</strong> ₹550 &middot; <strong>2T:</strong> ₹650
           </div>
-          <p class="pt-4 border-t border-borderGold font-sans font-bold text-sm text-gold leading-relaxed">
+          <p class="pt-3.5 sm:pt-4 border-t border-borderGold font-sans font-bold text-xs sm:text-sm text-gold leading-relaxed">
             All fees are 100% inclusive of 18% GST.
           </p>
-          <p class="font-mono text-[11px] text-ash leading-relaxed">
+          <p class="font-mono text-[10px] sm:text-[11px] text-ash leading-relaxed">
             Flat locked pricing &middot; Non-refundable &middot; Single-Day Standalone Passes (no hostel accommodation) &middot; Valid College ID mandatory.
           </p>
         </div>
       </section>
 
       <!-- 6. Register via Google Form (Direct Redirect + Scannable Square QR) -->
-      <section class="clean-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 border-gold/30">
+      <section class="clean-card rounded-2xl p-4 sm:p-7 flex flex-col sm:flex-row items-center gap-5 sm:gap-6 border-gold/30">
         <div id="evQrBox" class="qr-box shrink-0" aria-label="QR Code for Google Form Registration"></div>
-        <div class="space-y-3 text-center sm:text-left flex-1">
-          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-amber">PAID REGISTRATIONS OPEN JAN 5</span>
-          <h2 id="evFormTitle" class="font-royal font-bold text-xl sm:text-2xl text-gold">Register via Google Form</h2>
-          <p class="text-sm text-ash leading-relaxed">
+        <div class="space-y-2.5 sm:space-y-3 text-center sm:text-left flex-1 min-w-0">
+          <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.24em] text-amber">PAID REGISTRATIONS OPEN JAN 5</span>
+          <h2 id="evFormTitle" class="font-royal font-bold text-lg sm:text-2xl text-gold">Register via Google Form</h2>
+          <p class="text-xs sm:text-sm text-ash leading-relaxed">
             Scan the QR code with your phone or click below to open the official Google Form. All fees are 100% inclusive of 18% GST.
           </p>
           <a
@@ -346,7 +359,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2"
+            class="btn-primary w-full sm:w-auto justify-center px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2"
           >
             Open Google Form <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
@@ -354,19 +367,19 @@
       </section>
 
       <!-- 7. Prize & Dedicated Event Coordinator -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="clean-card rounded-2xl p-6 space-y-3">
-          <h2 class="font-royal font-bold text-lg text-gold">Prize / Award Details</h2>
-          <p id="evPrizeDetail" class="text-sm sm:text-base text-ivory font-mono leading-relaxed"></p>
-          <p id="evPrizeClause" class="text-xs text-ash leading-relaxed pt-1"></p>
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="clean-card rounded-2xl p-4 sm:p-6 space-y-2.5 sm:space-y-3 min-w-0">
+          <h2 class="font-royal font-bold text-base sm:text-lg text-gold">Prize / Award Details</h2>
+          <p id="evPrizeDetail" class="text-xs sm:text-base text-ivory font-mono leading-relaxed break-words"></p>
+          <p id="evPrizeClause" class="text-[11px] sm:text-xs text-ash leading-relaxed pt-1"></p>
         </div>
 
-        <div class="clean-card rounded-2xl p-6 space-y-3">
-          <h2 class="font-royal font-bold text-lg text-gold">Event Coordinator</h2>
-          <div id="evCoordinatorBox" class="space-y-2.5 text-sm text-ivory/90"></div>
-          <div class="pt-3 mt-3 border-t border-borderGold text-xs text-ash space-y-1">
+        <div class="clean-card rounded-2xl p-4 sm:p-6 space-y-2.5 sm:space-y-3 min-w-0">
+          <h2 class="font-royal font-bold text-base sm:text-lg text-gold">Event Coordinator</h2>
+          <div id="evCoordinatorBox" class="space-y-2.5 text-xs sm:text-sm text-ivory/90"></div>
+          <div class="pt-3 mt-3 border-t border-borderGold text-[11px] sm:text-xs text-ash space-y-1">
             <p><strong class="text-ivory">Payment / UTR Help:</strong> Marimbi Shakila K &middot; <a href="tel:+918946030784" class="text-gold hover:underline font-mono">+91 89460 30784</a></p>
-            <p><strong class="text-ivory">Email:</strong> <a href="mailto:miquinix@kpriet.ac.in" class="text-gold hover:underline font-mono">miquinix@kpriet.ac.in</a></p>
+            <p><strong class="text-ivory">Email:</strong> <a href="mailto:miquinix@kpriet.ac.in" class="text-gold hover:underline font-mono break-all sm:break-normal">miquinix@kpriet.ac.in</a></p>
           </div>
         </div>
       </section>
@@ -388,22 +401,22 @@
     </article>
 
     <!-- ======== VIEW B: MINIMAL ALL-EVENTS DIRECTORY (when no ?id= is given) ======== -->
-    <section id="catalogView" class="hidden space-y-10">
+    <section id="catalogView" class="hidden space-y-7 sm:space-y-10">
       <div class="space-y-2 max-w-2xl">
-        <p class="font-mono text-xs uppercase tracking-[0.26em] text-amber">Thu Feb 25 &amp; Fri Feb 26, 2027 &middot; KPRIET</p>
-        <h1 class="font-royal font-extrabold text-3xl sm:text-5xl text-ivory">All Events</h1>
-        <p class="text-ash text-sm sm:text-base leading-relaxed">
+        <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.26em] text-amber">Thu Feb 25 &amp; Fri Feb 26, 2027 &middot; KPRIET</p>
+        <h1 class="font-royal font-extrabold text-2xl sm:text-4xl lg:text-5xl text-ivory">All Events</h1>
+        <p class="text-ash text-xs sm:text-base leading-relaxed">
           Select any event to open its clean detail page with image, overview, rounds, rules, team size, timing, and fee.
         </p>
       </div>
 
       <!-- Minimal Filter Chips -->
-      <div id="catalogFilters" class="flex flex-wrap gap-2">
-        <button type="button" data-cat="All" class="filter-chip active px-4 py-2 rounded-full font-mono text-xs cursor-pointer">All (15)</button>
-        <button type="button" data-cat="Workshops" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 1 · Workshops (3)</button>
-        <button type="button" data-cat="Robotics" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 1 · Robotics (3)</button>
-        <button type="button" data-cat="Technical" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 2 · Technical (5)</button>
-        <button type="button" data-cat="Non-Tech" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 2 · Non-Tech (4)</button>
+      <div id="catalogFilters" class="flex flex-wrap gap-1.5 sm:gap-2">
+        <button type="button" data-cat="All" class="filter-chip active px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs cursor-pointer">All (15)</button>
+        <button type="button" data-cat="Workshops" class="filter-chip px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs cursor-pointer">Day 1 · Workshops (3)</button>
+        <button type="button" data-cat="Robotics" class="filter-chip px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs cursor-pointer">Day 1 · Robotics (3)</button>
+        <button type="button" data-cat="Technical" class="filter-chip px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs cursor-pointer">Day 2 · Technical (5)</button>
+        <button type="button" data-cat="Non-Tech" class="filter-chip px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs cursor-pointer">Day 2 · Non-Tech (4)</button>
       </div>
 
       <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -412,7 +425,7 @@
   </main>
 
   <!-- Minimal Footer -->
-  <footer class="border-t border-borderGold mt-12 py-8 px-4 sm:px-6 text-center font-mono text-xs text-ash">
+  <footer class="border-t border-borderGold mt-10 sm:mt-12 py-6 sm:py-8 px-4 sm:px-6 text-center font-mono text-[11px] sm:text-xs text-ash leading-relaxed">
     &copy; 2027 CHAKRAVYUHA &bull; KPRIET, Coimbatore &bull;
     <a href="index.html" class="text-gold hover:underline">Home</a> &bull;
     <a href="index.html#contact" class="text-gold hover:underline">Contact</a>
@@ -625,13 +638,13 @@
               <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/25 font-mono text-[10px] text-gold">Day ${ev.day}${ev.session === 'FN' ? ' · FN' : ev.session === 'AN' ? ' · AN' : ''}</span>
             </div>
 
-            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
               <div>
                 <p class="font-mono text-[10px] uppercase tracking-wider text-amber mb-1">${ev.category}${ev.seatCap ? ` · ${ev.seatCap}` : ''}</p>
-                <h2 class="font-royal font-bold text-lg text-ivory group-hover:text-gold transition-colors">${ev.name}</h2>
+                <h2 class="font-royal font-bold text-base sm:text-lg text-ivory group-hover:text-gold transition-colors break-words">${ev.name}</h2>
                 <p class="text-xs text-ash mt-1.5 line-clamp-2 leading-relaxed">${ev.tagline || ev.desc}</p>
               </div>
-              <div class="flex items-center justify-between pt-3 border-t border-borderGold font-mono text-[11px] text-ash">
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borderGold font-mono text-[11px] text-ash">
                 <span>₹${ev.feeBase.toLocaleString('en-IN')} <span class="text-[10px] text-ash/70">/ ${ev.feeUnit === 'per team' ? 'team' : 'head'}</span></span>
                 <span class="text-gold font-semibold">${ev.prize}</span>
               </div>

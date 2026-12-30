@@ -332,6 +332,33 @@
       display: none !important;
     }
 
+    /* Mobile safety: prevent overflow and disable rotated cards on narrow phones */
+    .torch-card,
+    .torch-card h2,
+    .torch-card h3,
+    .torch-card p,
+    h1, h2, h3 {
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 639px) {
+      .chronicle-card {
+        transform: none !important;
+      }
+
+      .qr-box {
+        width: 156px;
+        height: 156px;
+        padding: 10px;
+      }
+
+      .qr-box img,
+      .qr-box canvas {
+        width: 136px;
+        height: 136px;
+      }
+    }
+
     /* Scroll progress bar */
     #scrollProgress {
       position: fixed;
@@ -447,81 +474,81 @@
     <!-- ========================= 3. HERO ========================= -->
     <section id="home" class="hero-stage flex items-center justify-center">
       <!-- Hero Content -->
-      <div id="top" class="hero-front w-full flex items-center justify-center pt-24 pb-16 px-4 sm:px-6">
-          <div class="max-w-4xl mx-auto w-full text-center">
+      <div id="top" class="hero-front w-full flex items-center justify-center pt-20 sm:pt-24 pb-12 sm:pb-16 px-3.5 sm:px-6">
+          <div class="max-w-4xl mx-auto w-full text-center min-w-0">
             <div
-              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-basalt border border-gold/30 mb-4">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber"></span>
-              <span class="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full glass-basalt border border-gold/30 mb-3.5 sm:mb-4 max-w-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber shrink-0"></span>
+              <span class="font-mono text-[9px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.22em] text-gold leading-snug">
                 KPRIET &times; MI-QUINIX &times; IEEE RAS &amp; VTS
               </span>
             </div>
 
-            <div class="flex justify-center mb-3">
+            <div class="flex justify-center mb-2.5 sm:mb-3">
               <img src="assets/logo.png" alt="Chakravyuha Logo"
-                class="w-36 sm:w-52 md:w-60 h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.7)]" />
+                class="w-28 sm:w-48 md:w-60 h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.7)]" />
             </div>
 
             <h1
-              class="font-royal font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.04] tracking-wider text-gold-grad title-glow mb-3">
+              class="font-royal font-black text-[1.65rem] sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-wide sm:tracking-wider text-gold-grad title-glow mb-2.5 sm:mb-3 break-words">
               CHAKRAVYUHA ’27
             </h1>
 
             <p id="heroSubtitle"
-              class="font-royal text-sm sm:text-lg md:text-xl text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] tracking-[0.06em] mb-1.5 min-h-[1.6rem]">
+              class="font-royal text-xs sm:text-lg md:text-xl text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] tracking-[0.03em] sm:tracking-[0.06em] mb-1.5 min-h-[1.4rem] sm:min-h-[1.6rem] px-1">
               Unravel the Formation. Conquer with Innovation.
             </p>
 
-            <p class="font-mono text-[11px] sm:text-xs uppercase text-amber hero-punch mb-5">
+            <p class="font-mono text-[10px] sm:text-xs uppercase text-amber hero-punch mb-4 sm:mb-5">
               Dream. Disrupt. Dominate.
             </p>
 
             <!-- Google Calendar Pill + Launch Banner -->
-            <div class="mb-5 flex flex-col items-center gap-2.5">
+            <div class="mb-5 flex flex-col items-center gap-2 sm:gap-2.5">
               <div
-                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson/45 border border-gold/50 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-goldLight shadow-lg">
-                <i class="fa-solid fa-bullhorn text-amber"></i>
+                class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-crimson/45 border border-gold/50 font-mono text-[9px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.16em] text-goldLight shadow-lg max-w-full">
+                <i class="fa-solid fa-bullhorn text-amber shrink-0"></i>
                 <span>Paid Registrations Open Jan 5</span>
               </div>
               <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=CHAKRAVYUHA+%2727+%E2%80%94+National+Technical+Symposium&dates=20270225T033000Z/20270226T113000Z&details=National-Level+Technical+Symposium+organized+by+MI-QUINIX%2C+IEEE+RAS+%26+IEEE+VTS+at+KPRIET.+Thu+Feb+25+%26+Fri+Feb+26%2C+2027.+15+Events%2C+%E2%82%B957%2C500+Cash+Prize+Pool+(Immediate+On-Spot+Handover).+All+fees+incl.+18%25+GST.&location=KPR+Institute+of+Engineering+and+Technology%2C+Arasur%2C+Coimbatore"
                 target="_blank" rel="noopener noreferrer"
-                class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full glass-basalt border border-gold/40 hover:border-gold hover:bg-crimson/35 transition-all font-mono text-[11px] sm:text-xs text-gold">
+                class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-2xl sm:rounded-full glass-basalt border border-gold/40 hover:border-gold hover:bg-crimson/35 transition-all font-mono text-[10px] sm:text-xs text-gold max-w-full text-center">
                 <i class="fa-regular fa-calendar-plus text-amber"></i>
                 <strong class="text-ivory">Thu Feb 25 &amp; Fri Feb 26, 2027 &bull; KPRIET</strong>
-                <span class="text-gold/45">|</span>
+                <span class="hidden sm:inline text-gold/45">|</span>
                 <span class="underline underline-offset-4">Add to Calendar</span>
               </a>
             </div>
 
             <!-- Countdown Timer (Target: 2027-02-25T09:00:00+05:30) -->
-            <div class="grid grid-cols-4 gap-2 sm:gap-3.5 max-w-md mx-auto mb-7"
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-3.5 max-w-md mx-auto mb-6 sm:mb-7"
               aria-label="Countdown to Chakravyuha 2027">
-              <div class="torch-card rounded-xl py-2.5 sm:py-3.5 px-2 text-center">
-                <div id="cd-days" class="font-mono font-bold text-xl sm:text-3xl text-gold">00</div>
-                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ash mt-0.5">Days</div>
+              <div class="torch-card rounded-xl py-2 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cd-days" class="font-mono font-bold text-lg sm:text-3xl text-gold">00</div>
+                <div class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-0.5">Days</div>
               </div>
-              <div class="torch-card rounded-xl py-2.5 sm:py-3.5 px-2 text-center">
-                <div id="cd-hours" class="font-mono font-bold text-xl sm:text-3xl text-ivory">00</div>
-                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ash mt-0.5">Hours</div>
+              <div class="torch-card rounded-xl py-2 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cd-hours" class="font-mono font-bold text-lg sm:text-3xl text-ivory">00</div>
+                <div class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-0.5">Hours</div>
               </div>
-              <div class="torch-card rounded-xl py-2.5 sm:py-3.5 px-2 text-center">
-                <div id="cd-minutes" class="font-mono font-bold text-xl sm:text-3xl text-ivory">00</div>
-                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ash mt-0.5">Mins</div>
+              <div class="torch-card rounded-xl py-2 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cd-minutes" class="font-mono font-bold text-lg sm:text-3xl text-ivory">00</div>
+                <div class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-0.5">Mins</div>
               </div>
-              <div class="torch-card rounded-xl py-2.5 sm:py-3.5 px-2 text-center border-amber/40">
-                <div id="cd-seconds" class="font-mono font-bold text-xl sm:text-3xl text-amber">00</div>
-                <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ash mt-0.5">Secs</div>
+              <div class="torch-card rounded-xl py-2 sm:py-3.5 px-1 sm:px-2 text-center border-amber/40">
+                <div id="cd-seconds" class="font-mono font-bold text-lg sm:text-3xl text-amber">00</div>
+                <div class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-0.5">Secs</div>
               </div>
             </div>
 
             <!-- Dual CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
               <a href="event.html"
-                class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                class="btn-gold w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 rounded-full font-mono text-[11px] sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
                 Explore Events &rarr;
               </a>
               <a href="#register"
-                class="btn-ghost w-full sm:w-auto px-7 py-3.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                class="btn-ghost w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 rounded-full font-mono text-[11px] sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
                 Register via Google Form
               </a>
             </div>
@@ -535,13 +562,13 @@
 
     <!-- ========================= 4. ABOUT & LEGACY ========================= -->
     <div id="about-wrap">
-      <section id="legacy" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-amber">EDITION I ’25 &rarr; EDITION II
+      <section id="legacy" class="py-14 sm:py-24 px-3.5 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-amber">EDITION I ’25 &rarr; EDITION II
             ’27</span>
-          <h2 class="font-royal font-black text-3xl sm:text-5xl text-gold-grad mt-2 mb-3">About &amp; The Epic Return
+          <h2 class="font-royal font-black text-2xl sm:text-4xl lg:text-5xl text-gold-grad mt-2 mb-3">About &amp; The Epic Return
           </h2>
-          <p class="text-ash text-sm sm:text-base leading-relaxed">
+          <p class="text-ash text-xs sm:text-base leading-relaxed">
             Forged by MI-QUINIX (Department of Mechatronics Engineering, KPRIET) with IEEE RAS &amp; IEEE VTS—building
             on the success of Edition I ’25 with sharper robotics arenas, industry workshops, and technical
             battlefields.
@@ -549,50 +576,50 @@
         </div>
 
         <!-- 4 Stats -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14">
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center">
-            <p class="font-royal font-black text-3xl sm:text-4xl text-gold-grad">1,500+</p>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mt-2">Edition I ’25 Warriors</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-14">
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center min-w-0">
+            <p class="font-royal font-black text-xl sm:text-3xl lg:text-4xl text-gold-grad">1,500+</p>
+            <p class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-1.5 sm:mt-2 leading-snug">Edition I ’25 Warriors</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center">
-            <p class="font-royal font-black text-3xl sm:text-4xl text-ivory">35+</p>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mt-2">Colleges Represented</p>
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center min-w-0">
+            <p class="font-royal font-black text-xl sm:text-3xl lg:text-4xl text-ivory">35+</p>
+            <p class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-1.5 sm:mt-2 leading-snug">Colleges Represented</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center">
-            <p class="font-royal font-black text-3xl sm:text-4xl text-ivory">15</p>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mt-2">2027 Activities</p>
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center min-w-0">
+            <p class="font-royal font-black text-xl sm:text-3xl lg:text-4xl text-ivory">15</p>
+            <p class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-1.5 sm:mt-2 leading-snug">2027 Activities</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center border-gold/40">
-            <p class="font-royal font-black text-3xl sm:text-4xl text-gold">₹57,500</p>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mt-2">Cash Prize Pool</p>
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center border-gold/40 min-w-0">
+            <p class="font-royal font-black text-xl sm:text-3xl lg:text-4xl text-gold">₹57,500</p>
+            <p class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.2em] text-ash mt-1.5 sm:mt-2 leading-snug">Cash Prize Pool</p>
           </div>
         </div>
 
         <!-- 3 Chronicle Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <article class="torch-card chronicle-card rounded-2xl p-6" style="transform: rotate(-1.5deg);">
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-amber">EDITION I &middot; ’25</span>
-            <h3 class="font-royal font-bold text-xl text-gold mt-2 mb-2">The Inaugural Formation</h3>
-            <p class="text-sm text-ash leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
+          <article class="torch-card chronicle-card rounded-2xl p-4 sm:p-6" style="transform: rotate(-1.5deg);">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-amber">EDITION I &middot; ’25</span>
+            <h3 class="font-royal font-bold text-base sm:text-xl text-gold mt-2 mb-2">The Inaugural Formation</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
               KPRIET’s Department of Mechatronics Engineering launched Chakravyuha ’25, bringing hundreds of student
               innovators together for robotics showdowns and engineering competitions.
             </p>
           </article>
 
-          <article class="torch-card chronicle-card rounded-2xl p-6" style="transform: rotate(1.2deg);">
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-amber">EDITION I &middot; ’25
+          <article class="torch-card chronicle-card rounded-2xl p-4 sm:p-6" style="transform: rotate(1.2deg);">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-amber">EDITION I &middot; ’25
               HIGHLIGHTS</span>
-            <h3 class="font-royal font-bold text-xl text-gold mt-2 mb-2">High-Voltage Arenas &amp; Labs</h3>
-            <p class="text-sm text-ash leading-relaxed">
+            <h3 class="font-royal font-bold text-base sm:text-xl text-gold mt-2 mb-2">High-Voltage Arenas &amp; Labs</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
               Packed robotics tracks, intense CAD &amp; technical rounds, and certified IEEE RAS &amp; VTS hands-on
               workshops set a new benchmark for student-led symposiums in Coimbatore.
             </p>
           </article>
 
-          <article class="torch-card chronicle-card rounded-2xl p-6 border-gold/40" style="transform: rotate(-1deg);">
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">EDITION II &middot; ’27</span>
-            <h3 class="font-royal font-bold text-xl text-gold-grad mt-2 mb-2">Challenge the Unknown</h3>
-            <p class="text-sm text-ash leading-relaxed">
+          <article class="torch-card chronicle-card rounded-2xl p-4 sm:p-6 border-gold/40" style="transform: rotate(-1deg);">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-gold">EDITION II &middot; ’27</span>
+            <h3 class="font-royal font-bold text-base sm:text-xl text-gold-grad mt-2 mb-2">Challenge the Unknown</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
               Two focused, standalone days on Feb 25 &amp; 26, 2027—featuring 3 Full-Day Workshops, 3 Flagship Robotics
               arenas, 5 Technical showdowns, and 4 Non-Tech battles with ₹57,500 in immediate on-spot cash prizes.
             </p>
@@ -600,20 +627,20 @@
         </div>
 
         <!-- Institutional Showcase Blocks -->
-        <div class="space-y-8">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="space-y-6 sm:space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
             <div class="md:col-span-5 torch-card tilt-card rounded-2xl p-2 border-gold/30">
               <img src="assets/kpriet-campus.jpg" data-auto-img="assets/kpriet-campus" data-pref-ext="jpg"
                 data-fallback="assets/kpriet.png" alt="KPR Institute of Engineering and Technology" loading="lazy"
-                decoding="async" class="w-full h-60 sm:h-64 object-cover rounded-xl bg-ivory/95" />
+                decoding="async" class="w-full h-48 sm:h-64 object-cover rounded-xl bg-ivory/95" />
             </div>
-            <article class="md:col-span-7 torch-card rounded-2xl p-6 sm:p-8 border-gold/30">
+            <article class="md:col-span-7 torch-card rounded-2xl p-5 sm:p-8 border-gold/30 min-w-0">
               <span
                 class="inline-block px-3 py-1 rounded-full bg-crimson/55 border border-gold/40 font-mono text-[10px] font-bold uppercase tracking-widest text-gold mb-3">Host
                 Institution</span>
-              <h3 class="font-royal font-bold text-2xl sm:text-3xl text-gold mb-3">KPR Institute of Engineering and
+              <h3 class="font-royal font-bold text-lg sm:text-2xl lg:text-3xl text-gold mb-2.5 sm:mb-3 leading-snug">KPR Institute of Engineering and
                 Technology</h3>
-              <p class="text-sm sm:text-base text-ash leading-relaxed">
+              <p class="text-xs sm:text-base text-ash leading-relaxed">
                 Established in 2009, KPRIET is a premier engineering and technology institute known for innovative
                 teaching, cutting-edge research, and strong industry collaborations. The institute fosters world-class
                 education, driving innovation, entrepreneurship, and industrial consultancy for real-world
@@ -622,14 +649,14 @@
             </article>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <article class="md:col-span-7 order-2 md:order-1 torch-card rounded-2xl p-6 sm:p-8 border-gold/30">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
+            <article class="md:col-span-7 order-2 md:order-1 torch-card rounded-2xl p-5 sm:p-8 border-gold/30 min-w-0">
               <span
                 class="inline-block px-3 py-1 rounded-full bg-crimson/55 border border-gold/40 font-mono text-[10px] font-bold uppercase tracking-widest text-gold mb-3">Organizing
                 Department</span>
-              <h3 class="font-royal font-bold text-2xl sm:text-3xl text-gold mb-3">Department of Mechatronics
+              <h3 class="font-royal font-bold text-lg sm:text-2xl lg:text-3xl text-gold mb-2.5 sm:mb-3 leading-snug">Department of Mechatronics
                 Engineering</h3>
-              <p class="text-sm sm:text-base text-ash leading-relaxed">
+              <p class="text-xs sm:text-base text-ash leading-relaxed">
                 Established in 2022 at KPRIET, the Department of Mechatronics Engineering focuses on robotics,
                 automation, control systems, and smart sensors. Students gain hands-on mastery through Centres of
                 Excellence, live hardware projects, and industry internships in autonomous systems and product design.
@@ -638,151 +665,151 @@
             <div class="md:col-span-5 order-1 md:order-2 torch-card tilt-card rounded-2xl p-2 border-gold/30">
               <img src="assets/mechatronics.jpeg" data-auto-img="assets/mechatronics" data-pref-ext="jpeg"
                 alt="Department of Mechatronics Engineering" loading="lazy" decoding="async"
-                class="w-full h-60 sm:h-64 object-cover rounded-xl" />
+                class="w-full h-48 sm:h-64 object-cover rounded-xl" />
             </div>
           </div>
         </div>
       </section>
 
       <!-- ========================= 5. ROYAL TREASURY BANNER ========================= -->
-      <section id="treasury" class="reveal-section py-16 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="torch-card rounded-3xl p-10 sm:p-16 text-center border-gold/45"
+      <section id="treasury" class="reveal-section py-10 sm:py-16 px-3.5 sm:px-6 max-w-6xl mx-auto">
+        <div class="torch-card rounded-3xl p-5 sm:p-12 md:p-16 text-center border-gold/45"
           style="background: radial-gradient(circle at 50% 42%, rgba(158, 27, 27, 0.42) 0%, rgba(230, 185, 102, 0.10) 45%, rgba(16, 11, 9, 0.86) 80%);">
-          <p class="font-mono text-xs uppercase tracking-[0.32em] text-gold mb-3">&#10022; THE ROYAL TREASURY &#10022;
+          <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.32em] text-gold mb-2.5 sm:mb-3">&#10022; THE ROYAL TREASURY &#10022;
           </p>
-          <div class="font-royal font-black text-5xl sm:text-7xl md:text-8xl text-gold-grad leading-none mb-4">
+          <div class="font-royal font-black text-[2.5rem] sm:text-7xl md:text-8xl text-gold-grad leading-none mb-3 sm:mb-4">
             ₹57,500
           </div>
-          <p class="font-royal text-base sm:text-xl text-ivory tracking-[0.14em] uppercase mb-3">
+          <p class="font-royal text-xs sm:text-xl text-ivory tracking-[0.06em] sm:tracking-[0.14em] uppercase mb-2.5 sm:mb-3 leading-snug">
             IMMEDIATE ON-SPOT CASH PRIZE HANDOVER
           </p>
-          <p class="font-mono text-xs text-ash max-w-2xl mx-auto mb-7">
+          <p class="font-mono text-[10px] sm:text-xs text-ash max-w-2xl mx-auto mb-6 sm:mb-7 leading-relaxed">
             Robotics (Day 1): ₹28,000 &middot; Technical (Day 2): ₹22,500 &middot; Non-Tech (Day 2): ₹7,000
           </p>
           <a href="#register"
-            class="btn-gold inline-block px-8 py-4 rounded-full font-mono text-sm uppercase tracking-wider">
+            class="btn-gold inline-block px-6 sm:px-8 py-3 sm:py-4 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider">
             Register Now &rarr;
           </a>
         </div>
       </section>
 
       <!-- ========================= 6. MINIMAL EVENTS OVERVIEW ========================= -->
-      <section id="events" class="reveal-section py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-amber">THU FEB 25 &amp; FRI FEB 26, 2027
+      <section id="events" class="reveal-section py-14 sm:py-20 px-3.5 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-amber">THU FEB 25 &amp; FRI FEB 26, 2027
             &middot; 15 EVENTS</span>
-          <h2 class="font-royal font-black text-3xl sm:text-5xl text-gold-grad mt-2 mb-3">Events</h2>
-          <p class="text-ash text-sm sm:text-base">
+          <h2 class="font-royal font-black text-2xl sm:text-4xl lg:text-5xl text-gold-grad mt-2 mb-3">Events</h2>
+          <p class="text-ash text-xs sm:text-base">
             Tap any event to view its clean detail page with rules, team size, timing, fee, and registration QR.
           </p>
         </div>
 
         <!-- Clear Day 1 & Day 2 Registration Fees (100% Inclusive of 18% GST) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8 items-stretch">
-          <div class="torch-card rounded-2xl p-6 border-gold/30 flex flex-col gap-4 h-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-7 sm:mb-8 items-stretch">
+          <div class="torch-card rounded-2xl p-4 sm:p-6 border-gold/30 flex flex-col gap-3.5 sm:gap-4 h-full min-w-0">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-gold/15">
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-wider text-amber">Day 1 &middot; Thu, Feb 25, 2027
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-amber">Day 1 &middot; Thu, Feb 25, 2027
                 </p>
-                <h3 class="font-royal font-bold text-lg text-ivory mt-0.5">Workshops &amp; Robotics</h3>
+                <h3 class="font-royal font-bold text-base sm:text-lg text-ivory mt-0.5">Workshops &amp; Robotics</h3>
               </div>
               <span
-                class="px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 font-mono text-[10px] text-gold whitespace-nowrap">INCL.
+                class="px-2 sm:px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 font-mono text-[9px] sm:text-[10px] text-gold whitespace-nowrap shrink-0">INCL.
                 GST</span>
             </div>
-            <ul class="space-y-2.5 text-sm">
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Hands-on Robotics / EV &amp; HV <span class="text-ash text-xs">(50
+            <ul class="space-y-2.5 text-xs sm:text-sm">
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Hands-on Robotics / EV &amp; HV <span class="text-ash text-[11px] sm:text-xs">(50
                     seats)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹350 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹350 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Bosch Industry Workshop <span class="text-ash text-xs">(50
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Bosch Industry Workshop <span class="text-ash text-[11px] sm:text-xs">(50
                     seats)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹500 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹500 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3 pt-2 border-t border-gold/15">
-                <span class="text-ivory/90">Line Follower <span class="text-ash text-xs">(2–3 / team, 15
+              <li class="flex items-start justify-between gap-2 pt-2 border-t border-gold/15">
+                <span class="text-ivory/90 min-w-0">Line Follower <span class="text-ash text-[11px] sm:text-xs">(2–3 / team, 15
                     teams)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹800 <span
-                    class="text-ash text-[11px] font-normal">/ team</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹800 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ team</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Robo Race / Robo Soccer <span class="text-ash text-xs">(4 /
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Robo Race / Robo Soccer <span class="text-ash text-[11px] sm:text-xs">(4 /
                     team)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹1,000 <span
-                    class="text-ash text-[11px] font-normal">/ team</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹1,000 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ team</span></span>
               </li>
             </ul>
-            <p class="text-xs text-ash pt-2.5 mt-auto border-t border-gold/15 leading-relaxed">
+            <p class="text-[11px] sm:text-xs text-ash pt-2.5 mt-auto border-t border-gold/15 leading-relaxed">
               <i class="fa-solid fa-clock text-amber mr-1.5"></i>Workshops: 10:15 AM – 3:30 PM &middot; Bot Inspection:
               8:30 AM.
             </p>
           </div>
 
-          <div class="torch-card rounded-2xl p-6 border-gold/30 flex flex-col gap-4 h-full">
+          <div class="torch-card rounded-2xl p-4 sm:p-6 border-gold/30 flex flex-col gap-3.5 sm:gap-4 h-full min-w-0">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-gold/15">
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-wider text-amber">Day 2 &middot; Fri, Feb 26, 2027
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-amber">Day 2 &middot; Fri, Feb 26, 2027
                 </p>
-                <h3 class="font-royal font-bold text-lg text-ivory mt-0.5">Technical &amp; Non-Tech</h3>
+                <h3 class="font-royal font-bold text-base sm:text-lg text-ivory mt-0.5">Technical &amp; Non-Tech</h3>
               </div>
               <span
-                class="px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 font-mono text-[10px] text-gold whitespace-nowrap">INCL.
+                class="px-2 sm:px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 font-mono text-[9px] sm:text-[10px] text-gold whitespace-nowrap shrink-0">INCL.
                 GST</span>
             </div>
-            <ul class="space-y-2.5 text-sm">
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Any Technical Event <span class="text-ash text-xs">(5 events)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹350 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+            <ul class="space-y-2.5 text-xs sm:text-sm">
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Any Technical Event <span class="text-ash text-[11px] sm:text-xs">(5 events)</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹350 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Any Non-Tech Event <span class="text-ash text-xs">(4 events)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹250 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Any Non-Tech Event <span class="text-ash text-[11px] sm:text-xs">(4 events)</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹250 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3 pt-2 border-t border-gold/15">
-                <span class="text-ivory/90">Combo: 2 Non-Tech <span class="text-ash text-xs">(2NT · Save
+              <li class="flex items-start justify-between gap-2 pt-2 border-t border-gold/15">
+                <span class="text-ivory/90 min-w-0">Combo: 2 Non-Tech <span class="text-ash text-[11px] sm:text-xs">(2NT · Save
                     ₹50)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹450 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹450 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Combo: 1 Tech + 1 Non-Tech <span class="text-ash text-xs">(Save
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Combo: 1 Tech + 1 Non-Tech <span class="text-ash text-[11px] sm:text-xs">(Save
                     ₹50)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹550 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹550 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
-              <li class="flex items-center justify-between gap-3">
-                <span class="text-ivory/90">Combo: 2 Tech <span class="text-ash text-xs">(2T · Save ₹50)</span></span>
-                <span class="font-mono text-gold font-semibold whitespace-nowrap">₹650 <span
-                    class="text-ash text-[11px] font-normal">/ head</span></span>
+              <li class="flex items-start justify-between gap-2">
+                <span class="text-ivory/90 min-w-0">Combo: 2 Tech <span class="text-ash text-[11px] sm:text-xs">(2T · Save ₹50)</span></span>
+                <span class="font-mono text-gold font-semibold whitespace-nowrap shrink-0">₹650 <span
+                    class="text-ash text-[10px] sm:text-[11px] font-normal">/ head</span></span>
               </li>
             </ul>
-            <p class="text-xs text-amber/95 pt-2.5 mt-auto border-t border-gold/15 leading-relaxed">
+            <p class="text-[11px] sm:text-xs text-amber/95 pt-2.5 mt-auto border-t border-gold/15 leading-relaxed">
               <i class="fa-solid fa-tag mr-1.5"></i>Combos pair <strong>1 Forenoon (9:30–12:30)</strong> + <strong>1
                 Afternoon (1:30–4:30)</strong> event.
             </p>
           </div>
         </div>
 
-        <p class="text-center font-mono text-[11px] text-gold/90 mb-8">
+        <p class="text-center font-mono text-[10px] sm:text-[11px] text-gold/90 mb-6 sm:mb-8 leading-relaxed">
           All fees are 100% inclusive of 18% GST &middot; Flat locked pricing &middot; Non-refundable
         </p>
 
-        <div id="arenasGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-10"></div>
+        <div id="arenasGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8 sm:mb-10"></div>
 
-        <div class="flex flex-col items-center gap-6">
+        <div class="flex flex-col items-center gap-4 sm:gap-6">
           <a href="event.html"
-            class="btn-gold w-full sm:w-auto px-8 py-4 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider text-center">
+            class="btn-gold w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider text-center">
             View All 15 Events &amp; Rules &rarr;
           </a>
           <div
-            class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-crimson/35 border border-gold/45 shadow-lg">
-            <p class="font-sans font-bold text-sm sm:text-base text-goldLight tracking-wide text-center">
+            class="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-crimson/35 border border-gold/45 shadow-lg max-w-full">
+            <p class="font-sans font-bold text-xs sm:text-base text-goldLight tracking-wide text-center">
               All fees are 100% inclusive of 18% GST.
             </p>
           </div>
@@ -790,21 +817,21 @@
       </section>
 
       <!-- ========================= 7. REGISTRATION (GOOGLE FORMS + SCANNABLE QR CODES) ========================= -->
-      <section id="register" class="reveal-section py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-amber">OFFICIAL REGISTRATION</span>
-          <h2 class="font-royal font-black text-3xl sm:text-5xl text-gold-grad mt-2 mb-3">Register via Google Forms</h2>
-          <p class="text-ash text-sm sm:text-base">
+      <section id="register" class="reveal-section py-14 sm:py-20 px-3.5 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-amber">OFFICIAL REGISTRATION</span>
+          <h2 class="font-royal font-black text-2xl sm:text-4xl lg:text-5xl text-gold-grad mt-2 mb-3">Register via Google Forms</h2>
+          <p class="text-ash text-xs sm:text-base">
             Scan the QR code with your phone camera or click the button below to open the official registration form
             directly.
           </p>
         </div>
 
-        <div class="flex justify-center mb-8">
+        <div class="flex justify-center mb-6 sm:mb-8">
           <div
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-crimson/40 border border-gold/50 shadow-lg">
+            class="inline-flex flex-wrap items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-crimson/40 border border-gold/50 shadow-lg max-w-full text-center">
             <i class="fa-solid fa-bullhorn text-amber"></i>
-            <p class="font-sans font-bold text-sm sm:text-base text-goldLight tracking-wide text-center">
+            <p class="font-sans font-bold text-xs sm:text-base text-goldLight tracking-wide text-center">
               Paid Registrations Open Jan 5 &middot; All fees incl. 18% GST
             </p>
           </div>
@@ -830,118 +857,118 @@
       </section>
 
       <!-- ========================= 8. MEET THE CHARIOTEERS (TEAM) & BATTLE ALLIES ========================= -->
-      <section id="team" class="reveal-section py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-amber">COMMAND &amp; LEADERSHIP</span>
-          <h2 class="font-royal font-black text-3xl sm:text-5xl text-gold-grad mt-2 mb-3">Meet the Charioteers</h2>
-          <p class="text-ash text-sm sm:text-base">
+      <section id="team" class="reveal-section py-14 sm:py-24 px-3.5 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-amber">COMMAND &amp; LEADERSHIP</span>
+          <h2 class="font-royal font-black text-2xl sm:text-4xl lg:text-5xl text-gold-grad mt-2 mb-3">Meet the Charioteers</h2>
+          <p class="text-ash text-xs sm:text-base">
             The office bearers, society leads, and student coordinators powering CHAKRAVYUHA ’27 at KPRIET.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
-          <article class="torch-card tilt-card rounded-2xl p-5 flex items-center gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-14 sm:mb-20">
+          <article class="torch-card tilt-card rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 min-w-0">
             <div
-              class="w-12 h-12 rounded-xl bg-crimson/45 border border-gold/50 flex items-center justify-center font-royal font-bold text-base text-gold shrink-0">
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-crimson/45 border border-gold/50 flex items-center justify-center font-royal font-bold text-sm sm:text-base text-gold shrink-0">
               VP</div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber">President &middot;
+            <div class="min-w-0">
+              <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-amber block leading-snug">President &middot;
                 MI-QUINIX</span>
-              <h3 class="font-royal font-bold text-base text-ivory">Vasantha Prabhu C</h3>
-              <p class="font-mono text-[11px] text-ash mt-0.5">General Escalations</p>
+              <h3 class="font-royal font-bold text-sm sm:text-base text-ivory leading-snug">Vasantha Prabhu C</h3>
+              <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-0.5">General Escalations</p>
             </div>
           </article>
 
-          <article class="torch-card tilt-card rounded-2xl p-5 flex items-center gap-4">
+          <article class="torch-card tilt-card rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 min-w-0">
             <div
-              class="w-12 h-12 rounded-xl bg-basalt border border-gold/35 flex items-center justify-center font-royal font-bold text-base text-gold shrink-0">
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-basalt border border-gold/35 flex items-center justify-center font-royal font-bold text-sm sm:text-base text-gold shrink-0">
               MK</div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber">Secretary &middot;
+            <div class="min-w-0">
+              <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-amber block leading-snug">Secretary &middot;
                 MI-QUINIX</span>
-              <h3 class="font-royal font-bold text-base text-ivory">Mukesh Kanna B R</h3>
-              <p class="font-mono text-[11px] text-ash mt-0.5">Escalations &amp; Sponsors</p>
+              <h3 class="font-royal font-bold text-sm sm:text-base text-ivory leading-snug">Mukesh Kanna B R</h3>
+              <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-0.5">Escalations &amp; Sponsors</p>
             </div>
           </article>
 
-          <article class="torch-card tilt-card rounded-2xl p-5 flex items-center gap-4">
+          <article class="torch-card tilt-card rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 min-w-0">
             <div
-              class="w-12 h-12 rounded-xl bg-basalt border border-gold/35 flex items-center justify-center font-royal font-bold text-base text-gold shrink-0">
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-basalt border border-gold/35 flex items-center justify-center font-royal font-bold text-sm sm:text-base text-gold shrink-0">
               MS</div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber">Payment &amp; UTR Support</span>
-              <h3 class="font-royal font-bold text-base text-ivory">Marimbi Shakila K</h3>
-              <a href="tel:+918946030784" class="font-mono text-[11px] text-gold hover:underline block mt-0.5">+91 89460
+            <div class="min-w-0">
+              <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-amber block leading-snug">Payment &amp; UTR Support</span>
+              <h3 class="font-royal font-bold text-sm sm:text-base text-ivory leading-snug">Marimbi Shakila K</h3>
+              <a href="tel:+918946030784" class="font-mono text-[10px] sm:text-[11px] text-gold hover:underline block mt-0.5">+91 89460
                 30784</a>
             </div>
           </article>
 
-          <article class="torch-card tilt-card rounded-2xl p-5 flex items-center gap-4 border-gold/40">
+          <article class="torch-card tilt-card rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 border-gold/40 min-w-0">
             <div
-              class="w-12 h-12 rounded-xl bg-crimson/35 border border-gold/45 flex items-center justify-center font-royal font-bold text-base text-gold shrink-0">
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-crimson/35 border border-gold/45 flex items-center justify-center font-royal font-bold text-sm sm:text-base text-gold shrink-0">
               EJ</div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber">Faculty Advisor</span>
-              <h3 class="font-royal font-bold text-base text-ivory">Mr. E. Joel</h3>
-              <p class="font-mono text-[11px] text-ash mt-0.5">MI-QUINIX, KPRIET</p>
+            <div class="min-w-0">
+              <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-amber block leading-snug">Faculty Advisor</span>
+              <h3 class="font-royal font-bold text-sm sm:text-base text-ivory leading-snug">Mr. E. Joel</h3>
+              <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-0.5">MI-QUINIX, KPRIET</p>
             </div>
           </article>
         </div>
 
         <!-- Battle Allies (Order: KPRIET -> MI-QUINIX -> IEEE RAS -> IEEE VTS) -->
-        <div class="text-center mb-10">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-gold">JOINTLY ORGANIZED BY</span>
-          <h2 class="font-royal font-bold text-2xl sm:text-4xl text-ivory mt-2">Battle Allies</h2>
+        <div class="text-center mb-7 sm:mb-10">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-gold">JOINTLY ORGANIZED BY</span>
+          <h2 class="font-royal font-bold text-xl sm:text-4xl text-ivory mt-2">Battle Allies</h2>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center flex flex-col items-center">
-            <div class="w-24 h-16 mb-3 rounded-xl bg-ivory/95 p-2 flex items-center justify-center shadow-inner">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
+            <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
               <img src="assets/kpriet.png" data-auto-img="assets/kpriet" data-pref-ext="png" alt="KPRIET Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
-            <h3 class="font-royal font-bold text-base sm:text-lg text-gold">KPRIET</h3>
-            <p class="font-mono text-[11px] text-ash mt-1">Coimbatore, Tamil Nadu</p>
+            <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">KPRIET</h3>
+            <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-1 leading-snug">Coimbatore, Tamil Nadu</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center flex flex-col items-center">
-            <div class="w-24 h-16 mb-3 rounded-xl bg-ivory/95 p-2 flex items-center justify-center shadow-inner">
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
+            <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
               <img src="assets/mi-quinix.png" data-auto-img="assets/mi-quinix" data-pref-ext="png" alt="MI-QUINIX Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
-            <h3 class="font-royal font-bold text-base sm:text-lg text-gold">MI-QUINIX</h3>
-            <p class="font-mono text-[11px] text-ash mt-1">Mechatronics Association</p>
+            <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">MI-QUINIX</h3>
+            <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-1 leading-snug">Mechatronics Association</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center flex flex-col items-center">
-            <div class="w-24 h-16 mb-3 rounded-xl bg-ivory/95 p-2 flex items-center justify-center shadow-inner">
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
+            <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
               <img src="assets/ieee-ras.png" data-auto-img="assets/ieee-ras" data-pref-ext="png" alt="IEEE RAS Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
-            <h3 class="font-royal font-bold text-base sm:text-lg text-gold">IEEE RAS</h3>
-            <p class="font-mono text-[11px] text-ash mt-1">Robotics &amp; Automation</p>
+            <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">IEEE RAS</h3>
+            <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-1 leading-snug">Robotics &amp; Automation</p>
           </div>
-          <div class="torch-card tilt-card rounded-2xl p-6 text-center flex flex-col items-center">
-            <div class="w-24 h-16 mb-3 rounded-xl bg-ivory/95 p-2 flex items-center justify-center shadow-inner">
+          <div class="torch-card tilt-card rounded-2xl p-3.5 sm:p-6 text-center flex flex-col items-center min-w-0">
+            <div class="w-20 h-14 sm:w-24 sm:h-16 mb-2.5 sm:mb-3 rounded-xl bg-ivory/95 p-1.5 sm:p-2 flex items-center justify-center shadow-inner">
               <img src="assets/ieee-vts.png" data-auto-img="assets/ieee-vts" data-pref-ext="png" alt="IEEE VTS Logo"
                 class="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
             </div>
-            <h3 class="font-royal font-bold text-base sm:text-lg text-gold">IEEE VTS</h3>
-            <p class="font-mono text-[11px] text-ash mt-1">Vehicular Technology</p>
+            <h3 class="font-royal font-bold text-sm sm:text-lg text-gold">IEEE VTS</h3>
+            <p class="font-mono text-[10px] sm:text-[11px] text-ash mt-1 leading-snug">Vehicular Technology</p>
           </div>
         </div>
       </section>
 
       <!-- ========================= 9. CLEAN FAQ ACCORDION ========================= -->
-      <section id="faq" class="reveal-section py-20 px-4 sm:px-6 max-w-3xl mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-10">
-          <span class="font-mono text-xs uppercase tracking-[0.28em] text-amber">DISPATCH &amp; BRIEFING</span>
-          <h2 class="font-royal font-black text-3xl sm:text-4xl text-gold-grad mt-2">Frequently Asked Questions</h2>
+      <section id="faq" class="reveal-section py-14 sm:py-20 px-3.5 sm:px-6 max-w-3xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.28em] text-amber">DISPATCH &amp; BRIEFING</span>
+          <h2 class="font-royal font-black text-2xl sm:text-4xl text-gold-grad mt-2">Frequently Asked Questions</h2>
         </div>
         <div id="faqList" class="space-y-3"></div>
       </section>
 
       <!-- ========================= 10. FOOTER / CONTACT ========================= -->
-      <footer id="contact" class="border-t border-gold/25 glass-basalt pt-16 pb-12 px-4 sm:px-6 mt-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+      <footer id="contact" class="border-t border-gold/25 glass-basalt pt-12 sm:pt-16 pb-10 sm:pb-12 px-4 sm:px-6 mt-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 mb-10 sm:mb-12">
           <div>
             <h3 class="font-royal font-bold text-lg text-gold mb-3">Contact HQ</h3>
             <p class="text-sm text-ash leading-relaxed mb-3">
@@ -971,7 +998,7 @@
             <h3 class="font-royal font-bold text-lg text-gold mb-3">Symposium Desk</h3>
             <p class="font-mono text-xs text-ash mb-1.5">
               <i class="fa-solid fa-envelope text-gold mr-2"></i>
-              <a href="mailto:miquinix@kpriet.ac.in" class="hover:text-gold">miquinix@kpriet.ac.in</a>
+              <a href="mailto:miquinix@kpriet.ac.in" class="hover:text-gold break-all sm:break-normal">miquinix@kpriet.ac.in</a>
             </p>
             <p class="font-mono text-xs text-ash mb-1.5">
               <i class="fa-solid fa-headset text-gold mr-2"></i>UPI / UTR Support: Marimbi Shakila K
@@ -1214,23 +1241,23 @@
         grid.innerHTML = tracks.map(t => {
           const items = EVENTS.filter(e => e.category === t.cat);
           return `
-            <div class="torch-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="flex items-center justify-between gap-3 pb-3 border-b border-gold/15">
-                <a href="event.html?cat=${encodeURIComponent(t.cat)}" class="flex items-center gap-2.5 group">
-                  <i class="${t.icon} text-amber"></i>
-                  <h3 class="font-royal font-bold text-lg text-ivory group-hover:text-gold transition-colors">${t.label}</h3>
+            <div class="torch-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-3 border-b border-gold/15">
+                <a href="event.html?cat=${encodeURIComponent(t.cat)}" class="flex items-center gap-2 group min-w-0">
+                  <i class="${t.icon} text-amber shrink-0"></i>
+                  <h3 class="font-royal font-bold text-base sm:text-lg text-ivory group-hover:text-gold transition-colors truncate">${t.label}</h3>
                 </a>
-                <span class="font-mono text-[11px] text-gold whitespace-nowrap">${t.meta}</span>
+                <span class="font-mono text-[10px] sm:text-[11px] text-gold whitespace-nowrap shrink-0">${t.meta}</span>
               </div>
               <ul class="space-y-2">
                 ${items.map(ev => `
                   <li>
                     <a
                       href="event.html?id=${encodeURIComponent(ev.id)}"
-                      class="flex items-center justify-between gap-2 py-1 text-sm text-ash hover:text-gold transition-colors group"
+                      class="flex items-center justify-between gap-2 py-1 text-xs sm:text-sm text-ash hover:text-gold transition-colors group min-w-0"
                     >
-                      <span class="truncate">${ev.name}</span>
-                      <span class="font-mono text-[10px] text-ash/75 group-hover:text-amber shrink-0">
+                      <span class="truncate min-w-0">${ev.name}</span>
+                      <span class="font-mono text-[10px] text-ash/75 group-hover:text-amber shrink-0 whitespace-nowrap">
                         ${ev.session === 'FN' ? 'FN · ' : ev.session === 'AN' ? 'AN · ' : ''}₹${ev.feeBase.toLocaleString('en-IN')} &rarr;
                       </span>
                     </a>
@@ -1258,13 +1285,13 @@
           const form = FORMS[key];
           if (!form) return '';
           return `
-            <div class="torch-card rounded-2xl p-6 sm:p-7 h-full flex flex-col items-center text-center gap-5">
+            <div class="torch-card rounded-2xl p-5 sm:p-7 h-full flex flex-col items-center text-center gap-4 sm:gap-5 min-w-0">
               <div class="flex flex-col items-center gap-2 flex-1 w-full">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-crimson/45 border border-gold/35 font-mono text-[10px] font-bold uppercase text-gold">
                   <i class="${icon} text-amber"></i>${badge}
                 </span>
-                <h3 class="font-royal font-bold text-xl text-ivory min-h-[3.2rem] flex items-center justify-center leading-tight">${form.title}</h3>
-                <p class="text-xs text-ash leading-relaxed min-h-[2.5rem]">${form.subtitle}</p>
+                <h3 class="font-royal font-bold text-lg sm:text-xl text-ivory sm:min-h-[3.2rem] flex items-center justify-center leading-tight">${form.title}</h3>
+                <p class="text-xs text-ash leading-relaxed sm:min-h-[2.5rem]">${form.subtitle}</p>
               </div>
 
               <div class="qr-box shrink-0 mt-auto" id="qr-${key}" aria-label="QR Code for ${form.title} Google Form"></div>
@@ -1273,7 +1300,7 @@
                 href="${form.url}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-gold w-full py-3 px-4 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0"
+                class="btn-gold w-full py-3 px-4 rounded-xl font-mono text-[11px] sm:text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0"
               >
                 Open Google Form <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
@@ -1298,18 +1325,18 @@
             <button
               type="button"
               onclick="window.toggleFaq(${i})"
-              class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+              class="w-full px-4 py-3.5 sm:px-6 sm:py-5 flex items-center justify-between gap-2.5 sm:gap-4 text-left cursor-pointer"
               aria-expanded="false"
               id="faqBtn-${i}"
             >
-              <span class="flex items-center gap-3 min-w-0">
-                <span class="font-mono text-xs text-gold/85 shrink-0">0${i + 1}</span>
-                <span class="font-sans font-semibold text-sm sm:text-base text-ivory leading-snug">${f.q}</span>
+              <span class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span class="font-mono text-[11px] sm:text-xs text-gold/85 shrink-0">0${i + 1}</span>
+                <span class="font-sans font-semibold text-[13px] sm:text-base text-ivory leading-snug break-words">${f.q}</span>
               </span>
               <i id="faqIcon-${i}" class="fa-solid fa-chevron-down text-xs text-gold/80 transition-transform duration-200 shrink-0"></i>
             </button>
-            <div id="faqAns-${i}" class="hidden px-5 pb-4 sm:px-6 sm:pb-5 pt-0">
-              <div class="pt-3 pl-7 border-t border-gold/15 text-sm text-ash leading-relaxed">${f.a}</div>
+            <div id="faqAns-${i}" class="hidden px-4 pb-3.5 sm:px-6 sm:pb-5 pt-0">
+              <div class="pt-3 pl-5 sm:pl-7 border-t border-gold/15 text-xs sm:text-sm text-ash leading-relaxed break-words">${f.a}</div>
             </div>
           </div>
         `).join('');
