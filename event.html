@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <title>Event Details | CHAKRAVYUHA ’27</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Cinzel, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.4.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Real Scannable QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0C0806',
+            surface: '#140E0A',
+            borderGold: 'rgba(230, 185, 102, 0.22)',
+            gold: '#E6B966',
+            amber: '#FF7A2F',
+            crimson: '#9E1B1B',
+            ivory: '#F7EFE2',
+            ash: '#CBBBA4',
+          },
+          fontFamily: {
+            royal: ['Cinzel', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0C0806;
+      --surface: #140E0A;
+      --gold: #E6B966;
+      --amber: #FF7A2F;
+      --ivory: #F7EFE2;
+      --ash: #CBBBA4;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      transition: opacity 0.35s ease;
+    }
+    body.out { opacity: 0; }
+
+    /* Page-load radial wipe */
+    #wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      background: radial-gradient(circle, #3a1c0a, #0d0805 70%);
+      animation: wipeOut 0.8s ease-in-out forwards;
+    }
+    @keyframes wipeOut { to { opacity: 0; visibility: hidden; } }
+
+    /* Subtle calm ambient gradient (no heavy WebGL or clutter) */
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(158, 27, 27, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(230, 185, 102, 0.08), transparent 65%);
+      background-repeat: no-repeat;
+    }
+
+    .clean-card {
+      background: rgba(20, 14, 10, 0.82);
+      border: 1px solid rgba(230, 185, 102, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F9E3B0 0%, #E6B966 50%, #FF7A2F 100%);
+      color: #0C0806;
+      font-weight: 700;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(230, 185, 102, 0.32);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(230, 185, 102, 0.1);
+      border-color: var(--gold);
+    }
+
+    .filter-chip {
+      background: rgba(20, 14, 10, 0.9);
+      border: 1px solid rgba(230, 185, 102, 0.2);
+      color: var(--ash);
+      transition: all 0.18s ease;
+    }
+    .filter-chip:hover {
+      color: var(--ivory);
+      border-color: rgba(230, 185, 102, 0.5);
+    }
+    .filter-chip.active {
+      background: rgba(230, 185, 102, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Clean fallback visual banner when an event photo isn't uploaded yet */
+    .poster-fallback {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(255, 122, 47, 0.24), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(158, 27, 27, 0.36), transparent 55%),
+        linear-gradient(135deg, #1A110C 0%, #0E0907 55%, #1D120C 100%);
+    }
+
+    /* Clean quiet-zone QR box so phone cameras scan immediately (single crisp square) */
+    .qr-box {
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 12px;
+      width: 156px;
+      height: 156px;
+      aspect-ratio: 1 / 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box img, .qr-box canvas {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+    }
+    .qr-box:has(img) canvas {
+      display: none !important;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0C0806; }
+    ::-webkit-scrollbar-thumb { background: #3A2718; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E6B966; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-gold">
+
+  <!-- Page-load radial wipe -->
+  <div id="wipe" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-borderGold bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a
+          id="backLink"
+          href="index.html#arenas"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-ash hover:text-gold transition-colors whitespace-nowrap"
+        >
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span id="backLabel">All Events</span>
+        </a>
+      </div>
+
+      <a href="index.html" class="flex items-center shrink-0">
+        <img src="assets/logo.png" alt="CHAKRAVYUHA ’27" class="h-7 sm:h-8 w-auto object-contain" />
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select
+          id="eventSwitcher"
+          aria-label="Switch event"
+          class="max-w-[155px] sm:max-w-[200px] rounded-lg bg-surface border border-borderGold px-2.5 py-1.5 text-xs font-mono text-ivory focus:outline-none focus:border-gold cursor-pointer"
+        ></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- ======== VIEW A: SINGLE CLEAN EVENT DETAIL PAGE (when ?id=... is present) ======== -->
+    <article id="detailView" class="hidden space-y-10">
+
+      <!-- 1. Event Image -->
+      <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-borderGold poster-fallback">
+        <img
+          id="evImage"
+          src=""
+          alt=""
+          class="hidden absolute inset-0 w-full h-full object-cover"
+        />
+        <!-- Clean minimal graphic fallback (auto-hides if real image loads) -->
+        <div id="evImageFallback" class="absolute inset-0 flex items-center justify-center overflow-hidden">
+          <svg class="w-72 h-72 sm:w-96 sm:h-96 opacity-15 pointer-events-none" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+            <circle cx="120" cy="120" r="110" stroke="#E6B966" stroke-width="1" stroke-dasharray="14 8" />
+            <circle cx="120" cy="120" r="82" stroke="#FF7A2F" stroke-width="1" stroke-dasharray="10 6" />
+            <circle cx="120" cy="120" r="54" stroke="#E6B966" stroke-width="1" />
+          </svg>
+          <div class="absolute flex flex-col items-center text-center px-6">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-obsidian/70 border border-gold/40 flex items-center justify-center mb-3 shadow-xl">
+              <i id="evFallbackIcon" class="fa-solid fa-robot text-3xl sm:text-4xl text-gold"></i>
+            </div>
+            <span id="evFallbackCat" class="font-mono text-[11px] uppercase tracking-[0.26em] text-amber"></span>
+          </div>
+        </div>
+        <!-- Subtle bottom vignette -->
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian/80 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- 2. Title & Intro -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-borderGold">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+            <span id="evDayBadge" class="px-2.5 py-1 rounded-md bg-crimson/40 border border-gold/30 text-gold font-semibold"></span>
+            <span id="evCatBadge" class="px-2.5 py-1 rounded-md bg-surface border border-borderGold text-ash"></span>
+            <span id="evCapBadge" class="hidden px-2.5 py-1 rounded-md bg-surface border border-amber/40 text-amber font-semibold"></span>
+          </div>
+          <h1 id="evTitle" class="font-royal font-extrabold text-3xl sm:text-5xl tracking-wide text-ivory leading-tight"></h1>
+          <p id="evTagline" class="text-ash text-base sm:text-lg leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            id="evRegisterBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 whitespace-nowrap"
+          >
+            Register <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <a
+            id="evPdfBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden btn-outline px-4 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 whitespace-nowrap"
+          >
+            <i class="fa-regular fa-file-pdf"></i> Rulebook
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Key Details Strip (Participants, Date, Time, Venue, Fee, Prize) -->
+      <section aria-label="Event Details">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+          <div class="clean-card rounded-xl p-4 sm:p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-solid fa-users text-gold mr-1.5"></i>Participants
+            </p>
+            <p id="evTeam" class="font-semibold text-ivory text-sm sm:text-base"></p>
+          </div>
+
+          <div class="clean-card rounded-xl p-4 sm:p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-regular fa-calendar text-gold mr-1.5"></i>Date
+            </p>
+            <p id="evDate" class="font-semibold text-ivory text-sm sm:text-base"></p>
+          </div>
+
+          <div class="clean-card rounded-xl p-4 sm:p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-regular fa-clock text-gold mr-1.5"></i>Timing
+            </p>
+            <p id="evTime" class="font-semibold text-ivory text-sm sm:text-base"></p>
+          </div>
+
+          <div class="clean-card rounded-xl p-4 sm:p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-solid fa-location-dot text-gold mr-1.5"></i>Venue
+            </p>
+            <p id="evVenue" class="font-semibold text-ivory text-sm sm:text-base"></p>
+          </div>
+
+          <div class="clean-card rounded-xl p-4 sm:p-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-solid fa-ticket text-gold mr-1.5"></i>Registration Fee
+            </p>
+            <p id="evFee" class="font-semibold text-gold text-sm sm:text-base"></p>
+          </div>
+
+          <div class="clean-card rounded-xl p-4 sm:p-5 border-gold/30">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ash mb-1.5">
+              <i class="fa-solid fa-trophy text-amber mr-1.5"></i>Prize / Certificate
+            </p>
+            <p id="evPrize" class="font-semibold text-gold text-sm sm:text-base"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. About -->
+      <section class="space-y-3">
+        <h2 class="font-royal font-bold text-xl sm:text-2xl text-gold">About</h2>
+        <p id="evAbout" class="text-ivory/90 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+      </section>
+
+      <!-- 5. Key Rules, Format & Specs -->
+      <section class="space-y-4">
+        <h2 class="font-royal font-bold text-xl sm:text-2xl text-gold">Format, Specs &amp; Rules</h2>
+        <div class="clean-card rounded-2xl p-6 sm:p-7 space-y-5">
+          <ul id="evHighlights" class="space-y-3.5 text-sm sm:text-base text-ivory/90 leading-relaxed"></ul>
+          <div id="evComboBanner" class="hidden rounded-xl bg-crimson/25 border border-amber/40 px-4 py-3 text-xs sm:text-sm text-ivory/95">
+            <i class="fa-solid fa-tag text-amber mr-2"></i>
+            <strong>Day 2 FN + AN Combos (₹50 off, Incl. GST):</strong>
+            <strong>2NT:</strong> ₹450 &middot; <strong>1T+1NT:</strong> ₹550 &middot; <strong>2T:</strong> ₹650
+          </div>
+          <p class="pt-4 border-t border-borderGold font-sans font-bold text-sm text-gold leading-relaxed">
+            All fees are 100% inclusive of 18% GST.
+          </p>
+          <p class="font-mono text-[11px] text-ash leading-relaxed">
+            Flat locked pricing &middot; Non-refundable &middot; Single-Day Standalone Passes (no hostel accommodation) &middot; Valid College ID mandatory.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Register via Google Form (Direct Redirect + Scannable Square QR) -->
+      <section class="clean-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 border-gold/30">
+        <div id="evQrBox" class="qr-box shrink-0" aria-label="QR Code for Google Form Registration"></div>
+        <div class="space-y-3 text-center sm:text-left flex-1">
+          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-amber">PAID REGISTRATIONS OPEN JAN 5</span>
+          <h2 id="evFormTitle" class="font-royal font-bold text-xl sm:text-2xl text-gold">Register via Google Form</h2>
+          <p class="text-sm text-ash leading-relaxed">
+            Scan the QR code with your phone or click below to open the official Google Form. All fees are 100% inclusive of 18% GST.
+          </p>
+          <a
+            id="evFormBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2"
+          >
+            Open Google Form <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- 7. Prize & Dedicated Event Coordinator -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="clean-card rounded-2xl p-6 space-y-3">
+          <h2 class="font-royal font-bold text-lg text-gold">Prize / Award Details</h2>
+          <p id="evPrizeDetail" class="text-sm sm:text-base text-ivory font-mono leading-relaxed"></p>
+          <p id="evPrizeClause" class="text-xs text-ash leading-relaxed pt-1"></p>
+        </div>
+
+        <div class="clean-card rounded-2xl p-6 space-y-3">
+          <h2 class="font-royal font-bold text-lg text-gold">Event Coordinator</h2>
+          <div id="evCoordinatorBox" class="space-y-2.5 text-sm text-ivory/90"></div>
+          <div class="pt-3 mt-3 border-t border-borderGold text-xs text-ash space-y-1">
+            <p><strong class="text-ivory">Payment / UTR Help:</strong> Marimbi Shakila K &middot; <a href="tel:+918946030784" class="text-gold hover:underline font-mono">+91 89460 30784</a></p>
+            <p><strong class="text-ivory">Email:</strong> <a href="mailto:miquinix@kpriet.ac.in" class="text-gold hover:underline font-mono">miquinix@kpriet.ac.in</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prev / Next Navigation -->
+      <nav class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-8 border-t border-borderGold" aria-label="Adjacent Events">
+        <a id="prevEventLink" href="#" class="btn-outline px-4 py-3 rounded-xl font-mono text-xs flex items-center gap-2 justify-start">
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          <span id="prevEventName" class="truncate"></span>
+        </a>
+        <a href="event.html" class="text-center font-mono text-xs text-ash hover:text-gold py-2">
+          Browse All 15 Events
+        </a>
+        <a id="nextEventLink" href="#" class="btn-outline px-4 py-3 rounded-xl font-mono text-xs flex items-center gap-2 justify-end">
+          <span id="nextEventName" class="truncate"></span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </a>
+      </nav>
+    </article>
+
+    <!-- ======== VIEW B: MINIMAL ALL-EVENTS DIRECTORY (when no ?id= is given) ======== -->
+    <section id="catalogView" class="hidden space-y-10">
+      <div class="space-y-2 max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-[0.26em] text-amber">Thu Feb 25 &amp; Fri Feb 26, 2027 &middot; KPRIET</p>
+        <h1 class="font-royal font-extrabold text-3xl sm:text-5xl text-ivory">All Events</h1>
+        <p class="text-ash text-sm sm:text-base leading-relaxed">
+          Select any event to open its clean detail page with image, overview, rounds, rules, team size, timing, and fee.
+        </p>
+      </div>
+
+      <!-- Minimal Filter Chips -->
+      <div id="catalogFilters" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="All" class="filter-chip active px-4 py-2 rounded-full font-mono text-xs cursor-pointer">All (15)</button>
+        <button type="button" data-cat="Workshops" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 1 · Workshops (3)</button>
+        <button type="button" data-cat="Robotics" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 1 · Robotics (3)</button>
+        <button type="button" data-cat="Technical" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 2 · Technical (5)</button>
+        <button type="button" data-cat="Non-Tech" class="filter-chip px-4 py-2 rounded-full font-mono text-xs cursor-pointer">Day 2 · Non-Tech (4)</button>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-borderGold mt-12 py-8 px-4 sm:px-6 text-center font-mono text-xs text-ash">
+    &copy; 2027 CHAKRAVYUHA &bull; KPRIET, Coimbatore &bull;
+    <a href="index.html" class="text-gold hover:underline">Home</a> &bull;
+    <a href="index.html#contact" class="text-gold hover:underline">Contact</a>
+  </footer>
+
+  <!-- Shared Events Data -->
+  <script src="events-data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const EVENTS = window.CHAKRA_EVENTS || [];
+      const params = new URLSearchParams(window.location.search);
+      const eventId = params.get('id');
+
+      const switcher = document.getElementById('eventSwitcher');
+      const detailView = document.getElementById('detailView');
+      const catalogView = document.getElementById('catalogView');
+      const backLink = document.getElementById('backLink');
+      const backLabel = document.getElementById('backLabel');
+
+      // Populate top switcher dropdown
+      if (switcher) {
+        const allOpt = document.createElement('option');
+        allOpt.value = '';
+        allOpt.textContent = 'All Events (15)';
+        switcher.appendChild(allOpt);
+
+        EVENTS.forEach(ev => {
+          const opt = document.createElement('option');
+          opt.value = ev.id;
+          opt.textContent = `D${ev.day} · ${ev.name}`;
+          switcher.appendChild(opt);
+        });
+
+        switcher.addEventListener('change', () => {
+          window.location.href = switcher.value
+            ? `event.html?id=${encodeURIComponent(switcher.value)}`
+            : 'event.html';
+        });
+      }
+
+      // Render a single event inside the minimal unified template
+      function renderEventDetail(ev) {
+        const idx = EVENTS.findIndex(e => e.id === ev.id);
+        document.title = `${ev.name} | CHAKRAVYUHA ’27`;
+        if (switcher) switcher.value = ev.id;
+        if (backLink) backLink.href = 'event.html';
+        if (backLabel) backLabel.textContent = 'All Events';
+
+        // Image with graceful fallback to clean editorial poster
+        const imgEl = document.getElementById('evImage');
+        const fbEl = document.getElementById('evImageFallback');
+        const fbIcon = document.getElementById('evFallbackIcon');
+        const fbCat = document.getElementById('evFallbackCat');
+
+        if (fbIcon) fbIcon.className = `${ev.icon || 'fa-solid fa-star'} text-3xl sm:text-4xl text-gold`;
+        if (fbCat) fbCat.textContent = `Day ${ev.day} · ${ev.category}`;
+
+        if (imgEl && ev.id) {
+          imgEl.alt = ev.name;
+          window.loadAutoImage(
+            imgEl,
+            `assets/events/${ev.id}`,
+            'jpg',
+            () => {
+              imgEl.classList.remove('hidden');
+              if (fbEl) fbEl.classList.add('hidden');
+            },
+            () => {
+              imgEl.classList.add('hidden');
+              if (fbEl) fbEl.classList.remove('hidden');
+            }
+          );
+        }
+
+        // Title & badges
+        document.getElementById('evDayBadge').textContent = `Day ${ev.day} · ${ev.sessionLabel || ev.dateLabel}`;
+        document.getElementById('evCatBadge').textContent = ev.category;
+        const capBadge = document.getElementById('evCapBadge');
+        if (capBadge) {
+          if (ev.seatCap) {
+            capBadge.textContent = ev.seatCap;
+            capBadge.classList.remove('hidden');
+          } else {
+            capBadge.classList.add('hidden');
+          }
+        }
+        document.getElementById('evTitle').textContent = ev.name;
+        document.getElementById('evTagline').textContent = ev.tagline || ev.desc;
+
+        // Actions: Direct redirect to real Google Form + scannable QR code
+        const formInfo = typeof window.getChakraFormForEvent === 'function'
+          ? window.getChakraFormForEvent(ev)
+          : (window.CHAKRA_FORMS && window.CHAKRA_FORMS.events);
+        const formUrl = (formInfo && formInfo.url) || '#';
+
+        document.getElementById('evRegisterBtn').href = formUrl;
+        const formBtn = document.getElementById('evFormBtn');
+        const formTitle = document.getElementById('evFormTitle');
+        const qrBox = document.getElementById('evQrBox');
+        if (formBtn) formBtn.href = formUrl;
+        if (formTitle && formInfo) formTitle.textContent = `Register — ${formInfo.title}`;
+        if (qrBox && formUrl !== '#') {
+          qrBox.innerHTML = '';
+          if (typeof window.QRCode === 'function') {
+            new window.QRCode(qrBox, {
+              text: formUrl,
+              width: 136,
+              height: 136,
+              colorDark: '#0C0806',
+              colorLight: '#FFFFFF',
+              correctLevel: window.QRCode.CorrectLevel.M
+            });
+          } else {
+            const qImg = document.createElement('img');
+            qImg.alt = 'Google Form QR Code';
+            qImg.width = 136;
+            qImg.height = 136;
+            qImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(formUrl)}`;
+            qrBox.appendChild(qImg);
+          }
+        }
+
+        const pdfBtn = document.getElementById('evPdfBtn');
+        if (ev.pdf && pdfBtn) {
+          pdfBtn.href = ev.pdf;
+          pdfBtn.classList.remove('hidden');
+        }
+
+        // Key Details
+        document.getElementById('evTeam').textContent = ev.team;
+        document.getElementById('evDate').textContent = ev.dateLabel;
+        document.getElementById('evTime').textContent = ev.timeOnly || ev.slotLabel;
+        document.getElementById('evVenue').textContent = ev.venue;
+        document.getElementById('evFee').textContent = ev.feeLabel;
+        document.getElementById('evPrize').textContent = ev.prize;
+
+        // About & Highlights (Format, Specs & Rules)
+        document.getElementById('evAbout').textContent = ev.desc;
+        document.getElementById('evHighlights').innerHTML = (ev.highlights || []).map((h, i) => `
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs text-gold mt-1 shrink-0">0${i + 1}</span>
+            <span>${h}</span>
+          </li>
+        `).join('');
+
+        const comboBanner = document.getElementById('evComboBanner');
+        if (comboBanner) comboBanner.classList.toggle('hidden', !ev.day2ComboEligible);
+
+        // Prize / Certificate Details
+        document.getElementById('evPrizeDetail').textContent = ev.prizeDisplay || ev.prize;
+        document.getElementById('evPrizeClause').textContent = ev.prizePoolAmount > 0
+          ? 'Immediate on-spot cash handover.'
+          : 'Verified participation certificate issued upon full-day attendance.';
+
+        // Dedicated Event Coordinator with WhatsApp & Call
+        const coordBox = document.getElementById('evCoordinatorBox');
+        if (coordBox && ev.publicCoordinator) {
+          const c = ev.publicCoordinator;
+          coordBox.innerHTML = `
+            <p class="font-royal font-bold text-base text-ivory">${c.name}</p>
+            <p class="font-mono text-xs text-gold">${c.phone}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${c.whatsappLink}" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2 rounded-lg font-mono text-[11px] uppercase inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Query
+              </a>
+              <a href="tel:${c.phone.replace(/\s+/g, '')}" class="btn-outline px-4 py-2 rounded-lg font-mono text-[11px] uppercase inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-phone text-[10px]"></i> Call
+              </a>
+            </div>
+          `;
+        }
+
+        // Prev / Next links
+        const prevEv = EVENTS[(idx - 1 + EVENTS.length) % EVENTS.length];
+        const nextEv = EVENTS[(idx + 1) % EVENTS.length];
+        document.getElementById('prevEventLink').href = `event.html?id=${encodeURIComponent(prevEv.id)}`;
+        document.getElementById('prevEventName').textContent = prevEv.name;
+        document.getElementById('nextEventLink').href = `event.html?id=${encodeURIComponent(nextEv.id)}`;
+        document.getElementById('nextEventName').textContent = nextEv.name;
+
+        detailView.classList.remove('hidden');
+      }
+
+      // Render minimal catalog of all 15 events
+      function renderCatalog(filterCat = 'All') {
+        document.title = 'All Events | CHAKRAVYUHA ’27';
+        if (switcher) switcher.value = '';
+        if (backLink) backLink.href = 'index.html';
+        if (backLabel) backLabel.textContent = 'Home';
+
+        const list = filterCat === 'All' ? EVENTS : EVENTS.filter(e => e.category === filterCat);
+        const grid = document.getElementById('catalogGrid');
+
+        grid.innerHTML = list.map(ev => `
+          <a
+            href="event.html?id=${encodeURIComponent(ev.id)}"
+            class="group clean-card rounded-2xl overflow-hidden flex flex-col hover:border-gold/55 transition-all"
+          >
+            <div class="relative aspect-[16/9] poster-fallback overflow-hidden flex items-center justify-center border-b border-borderGold">
+              <img
+                data-ev-thumb="${ev.id}"
+                alt="${ev.name}"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300"
+              />
+              <i class="${ev.icon || 'fa-solid fa-star'} text-2xl text-gold/85 group-hover:scale-110 transition-transform"></i>
+              <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/25 font-mono text-[10px] text-gold">Day ${ev.day}${ev.session === 'FN' ? ' · FN' : ev.session === 'AN' ? ' · AN' : ''}</span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-amber mb-1">${ev.category}${ev.seatCap ? ` · ${ev.seatCap}` : ''}</p>
+                <h2 class="font-royal font-bold text-lg text-ivory group-hover:text-gold transition-colors">${ev.name}</h2>
+                <p class="text-xs text-ash mt-1.5 line-clamp-2 leading-relaxed">${ev.tagline || ev.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-borderGold font-mono text-[11px] text-ash">
+                <span>₹${ev.feeBase.toLocaleString('en-IN')} <span class="text-[10px] text-ash/70">/ ${ev.feeUnit === 'per team' ? 'team' : 'head'}</span></span>
+                <span class="text-gold font-semibold">${ev.prize}</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+
+        grid.querySelectorAll('img[data-ev-thumb]').forEach(img => {
+          const id = img.dataset.evThumb;
+          window.loadAutoImage(
+            img,
+            `assets/events/${id}`,
+            'jpg',
+            () => img.classList.remove('opacity-0'),
+            () => img.remove()
+          );
+        });
+
+        catalogView.classList.remove('hidden');
+      }
+
+      // Wire catalog filter chips
+      document.querySelectorAll('#catalogFilters .filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#catalogFilters .filter-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCatalog(btn.dataset.cat || 'All');
+        });
+      });
+
+      // Smooth .html page transitions
+      window.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href*=".html"]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank') return;
+        e.preventDefault();
+        document.body.classList.add('out');
+        setTimeout(() => { window.location.href = a.href; }, 350);
+      });
+      window.addEventListener('pageshow', () => document.body.classList.remove('out'));
+
+      // Boot (supports ?id=<eventId> and ?cat=<category>)
+      const found = eventId ? EVENTS.find(e => e.id === eventId) : null;
+      if (found) {
+        renderEventDetail(found);
+      } else {
+        const initCat = params.get('cat') || 'All';
+        document.querySelectorAll('#catalogFilters .filter-chip').forEach(b => {
+          b.classList.toggle('active', b.dataset.cat === initCat);
+        });
+        renderCatalog(initCat);
+      }
+    })();
+  </script>
+</body>
+</html>
